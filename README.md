@@ -18,6 +18,12 @@ To use jq with AWS CLI output:
 
 ```bash
 docker run --rm crowne/aws-cli-jq s3 ls --output json | jq .
+
+```
+
+More jq examples:
+```bash
+aws ec2 describe-volumes | jq -r '.Volumes[] | .Tags[]? | select(.Key=="Name") | .Value'
 ```
 
 ## Publish
